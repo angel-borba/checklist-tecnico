@@ -41,7 +41,14 @@
       text-align: center;
       color: #94a3b8;
       font-size: 0.95rem;
-      margin-bottom: 28px;
+      margin-bottom: 12px;
+    }
+
+    .report-date {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
     }
 
     .grid-inputs {
@@ -51,7 +58,7 @@
       margin-bottom: 20px;
     }
 
-    input[type="text"], select {
+    input[type="text"], select, textarea {
       background-color: #1e293b;
       border: 1px solid #334155;
       color: #f8fafc;
@@ -62,7 +69,7 @@
       outline: none;
     }
 
-    input[type="text"]:focus, select:focus {
+    input[type="text"]:focus, select:focus, textarea:focus {
       border-color: #38bdf8;
     }
 
@@ -145,7 +152,7 @@
 
     .task-list {
       list-style: none;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -202,6 +209,24 @@
       padding: 4px 8px;
     }
 
+    .notes-box {
+      margin-bottom: 24px;
+    }
+
+    .notes-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+      line-height: 1.5;
+    }
+
     .footer {
       display: flex;
       justify-content: space-between;
@@ -216,6 +241,11 @@
       color: #38bdf8;
       text-decoration: none;
       font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
     }
 
     .footer-actions {
@@ -266,8 +296,9 @@
         max-width: 100%;
       }
       h1 { color: #0f172a !important; }
-      .subtitle { color: #475569 !important; }
-      input[type="text"] {
+      .subtitle, .report-date { color: #334155 !important; }
+      .notes-label { color: #0f172a !important; }
+      input[type="text"], textarea {
         background: #fff !important;
         color: #000 !important;
         border: 1px solid #94a3b8 !important;
@@ -276,6 +307,11 @@
         background: #f8fafc !important;
         border: 1px solid #cbd5e1 !important;
         color: #000 !important;
+      }
+      .badge {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
       }
       .filters, .add-group, .btn-del, .footer {
         display: none !important;
@@ -288,6 +324,7 @@
   <div class="container">
     <h1>Checklist Técnico de TI</h1>
     <p class="subtitle">Manutenção Preventiva, Infraestrutura de Rede & Sistemas</p>
+    <p class="report-date" id="data-relatorio"></p>
 
     <div class="grid-inputs">
       <input type="text" id="equipamento" placeholder="Equipamento / Patrimônio (ex: PC-04)">
@@ -323,8 +360,13 @@
 
     <ul class="task-list" id="lista-tarefas"></ul>
 
+    <div class="notes-box">
+      <label for="observacoes" class="notes-label">Observações Técnicas / Diagnóstico:</label>
+      <textarea id="observacoes" placeholder="Descreva peças substituídas, anomalias encontradas ou recomendações..."></textarea>
+    </div>
+
     <div class="footer">
-      <a href="#" class="back-link" onclick="history.back(); return false;">← Voltar ao Portfólio</a>
+      <a href="https://github.io" class="back-link">← Voltar ao Portfólio</a>
       <div class="footer-actions">
         <button type="button" class="btn-reset" id="btn-reset">Restaurar padrão</button>
         <button type="button" class="btn-pdf" id="btn-pdf">📄 Exportar PDF</button>
