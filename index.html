@@ -3,163 +3,373 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checklist Técnico de TI | Angel Borba</title>
+  <title>Checklist Técnico de TI</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0b1120; color: #f8fafc; padding: 20px; display: flex; justify-content: center; min-height: 100vh; }
-    .app { width: 100%; max-width: 680px; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 30px 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); height: fit-content; margin-top: 15px; }
-    header { text-align: center; margin-bottom: 22px; }
-    h1 { font-size: 24px; color: #38bdf8; margin-bottom: 6px; }
-    .subtitulo { font-size: 14px; color: #94a3b8; }
-    .info-relatorio { display: none; font-size: 12px; color: #475569; margin-top: 6px; }
-    .identificacao-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .progresso-container { background: #0f172a; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; border: 1px solid #334155; }
-    .progresso-texto { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 8px; font-weight: 600; }
-    .barra-fundo { width: 100%; height: 10px; background: #334155; border-radius: 5px; overflow: hidden; }
-    .barra-preenchida { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s ease; }
-    .filtros { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .btn-filtro { background: #0f172a; color: #94a3b8; border: 1px solid #334155; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .btn-filtro.ativo { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
-    .form-grupo { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    input, select { background: #0f172a; border: 1px solid #334155; color: #f8fafc; padding: 11px 12px; border-radius: 8px; font-size: 14px; outline: none; }
-    input { flex: 1; min-width: 180px; }
-    input:focus, select:focus { border-color: #38bdf8; }
-    .btn-add { background: #38bdf8; color: #0f172a; border: none; padding: 11px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
-    ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    li { background: #0f172a; border: 1px solid #334155; padding: 14px 16px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    li.concluido { opacity: 0.65; border-color: #22c55e; }
-    li.concluido .texto-item { text-decoration: line-through; color: #94a3b8; }
-    .item-esquerda { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
-    .badge { font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: bold; text-transform: uppercase; display: inline-block; margin-top: 4px; }
-    .badge-hardware { background: rgba(56,189,248,0.2); color: #38bdf8; }
-    .badge-rede { background: rgba(168,85,247,0.2); color: #c084fc; }
-    .badge-sistema { background: rgba(34,197,94,0.2); color: #4ade80; }
-    .btn-remover { background: transparent; border: none; color: #ef4444; cursor: pointer; font-size: 16px; padding: 4px 8px; }
-    .acoes-rodape { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid #334155; font-size: 13px; }
-    .botoes-direita { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-reset { background: transparent; border: 1px solid #475569; color: #94a3b8; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-    .btn-pdf { background: #22c55e; color: #052e16; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
-    .voltar { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    .assinatura-impressao { display: none; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0b1120;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      background-color: #162032;
+      border: 1px solid #26334d;
+      border-radius: 12px;
+      padding: 32px;
+      width: 100%;
+      max-width: 780px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      color: #38bdf8;
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .grid-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"], select {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 100%;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: #38bdf8;
+    }
+
+    .progress-box {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-bg {
+      background-color: #334155;
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background-color: #38bdf8;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 8px 18px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+
+    .add-group {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-add {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background-color: #0284c7;
+      color: #fff;
+    }
+
+    .task-list {
+      list-style: none;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .task-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background-color: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #26334d;
+      white-space: nowrap;
+    }
+
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 4px 8px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #26334d;
+      padding-top: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-reset {
+      background-color: transparent;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-pdf {
+      background-color: #22c55e;
+      color: #052e16;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pdf:hover {
+      background-color: #16a34a;
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .grid-inputs, .add-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Estilos exclusivos para exportação em PDF / Impressão */
     @media print {
-      body { background: #fff; color: #0f172a; padding: 0; }
-      .app { background: #fff; border: none; box-shadow: none; max-width: 100%; margin: 0; padding: 10px; }
-      h1, .progresso-texto { color: #0f172a; }
-      .subtitulo, li.concluido .texto-item { color: #334155; }
-      .info-relatorio { display: block; }
-      .filtros, .form-grupo, .btn-remover, .acoes-rodape { display: none !important; }
-      .identificacao-grid input { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
-      .progresso-container, li { background: #fff; border: 1px solid #cbd5e1; opacity: 1 !important; }
-      .assinatura-impressao { display: block; margin-top: 45px; text-align: center; font-size: 13px; color: #334155; }
-      .linha-assinatura { width: 280px; border-top: 1px solid #334155; margin: 0 auto 6px; }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        background: #fff !important;
+        max-width: 100%;
+      }
+      h1 { color: #0f172a !important; }
+      .subtitle { color: #475569 !important; }
+      input[type="text"] {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      .progress-box, .task-item {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #000 !important;
+      }
+      .filters, .add-group, .btn-del, .footer {
+        display: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>Checklist Técnico de TI</h1>
-      <div class="subtitulo">Manutenção Preventiva, Infraestrutura de Rede & Sistemas</div>
-      <div class="info-relatorio" id="dataRelatorio"></div>
-    </header>
-    <div class="identificacao-grid">
-      <input type="text" id="equipamento" placeholder="Equipamento / Patrimônio (ex: PC-259)">
+
+  <div class="container">
+    <h1>Checklist Técnico de TI</h1>
+    <p class="subtitle">Manutenção Preventiva, Infraestrutura de Rede & Sistemas</p>
+
+    <div class="grid-inputs">
+      <input type="text" id="equipamento" placeholder="Equipamento / Patrimônio (ex: PC-04)">
       <input type="text" id="tecnico" placeholder="Técnico Responsável">
     </div>
-    <div class="progresso-container">
-      <div class="progresso-texto">
+
+    <div class="progress-box">
+      <div class="progress-header">
         <span>Status da Manutenção</span>
-        <span id="contador">0% concluído</span>
+        <span id="progress-text">0% concluído</span>
       </div>
-      <div class="barra-fundo"><div class="barra-preenchida" id="barra"></div></div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
     </div>
-    <div class="filtros">
-      <button type="button" class="btn-filtro ativo" onclick="filtrar('todos', this)">Todos</button>
-      <button type="button" class="btn-filtro" onclick="filtrar('hardware', this)">Hardware</button>
-      <button type="button" class="btn-filtro" onclick="filtrar('rede', this)">Rede & Segurança</button>
-      <button type="button" class="btn-filtro" onclick="filtrar('sistema', this)">Sistema</button>
+
+    <div class="filters" id="filter-container">
+      <button type="button" class="filter-btn active" data-filter="Todos">Todos</button>
+      <button type="button" class="filter-btn" data-filter="Hardware">Hardware</button>
+      <button type="button" class="filter-btn" data-filter="Rede & Segurança">Rede & Segurança</button>
+      <button type="button" class="filter-btn" data-filter="Sistema">Sistema</button>
     </div>
-    <div class="form-grupo">
-      <input type="text" id="novoItem" placeholder="Nova verificação técnica...">
-      <select id="categoria">
-        <option value="hardware">Hardware</option>
-        <option value="rede">Rede & Segurança</option>
-        <option value="sistema">Sistema</option>
+
+    <div class="add-group">
+      <input type="text" id="nova-tarefa" placeholder="Nova verificação técnica...">
+      <select id="categoria-tarefa">
+        <option value="Hardware">Hardware</option>
+        <option value="Rede & Segurança">Rede & Segurança</option>
+        <option value="Sistema">Sistema</option>
       </select>
-      <button type="button" class="btn-add" onclick="adicionarItem()">Adicionar</button>
+      <button type="button" class="btn-add" id="btn-adicionar">Adicionar</button>
     </div>
-    <ul id="lista"></ul>
-    <div class="assinatura-impressao">
-      <div class="linha-assinatura"></div>
-      <div id="textoAssinatura">Analista / Técnico de TI Responsável</div>
-    </div>
-    <div class="acoes-rodape">
-      <a href="/" class="voltar">← Voltar ao Portfólio</a>
-      <div class="botoes-direita">
-        <button type="button" class="btn-reset" onclick="restaurarPadrao()">Restaurar padrão</button>
-        <button type="button" class="btn-pdf" onclick="exportarPDF()">📄 Exportar PDF</button>
+
+    <ul class="task-list" id="lista-tarefas"></ul>
+
+    <div class="footer">
+      <a href="#" class="back-link" onclick="history.back(); return false;">← Voltar ao Portfólio</a>
+      <div class="footer-actions">
+        <button type="button" class="btn-reset" id="btn-reset">Restaurar padrão</button>
+        <button type="button" class="btn-pdf" id="btn-pdf">📄 Exportar PDF</button>
       </div>
     </div>
   </div>
+
   <script>
-    const itensPadrao = [
-      { texto: "Limpeza interna, troca de pasta térmica e verificação dos coolers", categoria: "hardware", feito: false },
-      { texto: "Diagnóstico de saúde do SSD/HD (S.M.A.R.T.) e teste de memória RAM", categoria: "hardware", feito: false },
-      { texto: "Testar conectividade LAN/Wi-Fi, DNS e regras básicas de firewall", categoria: "rede", feito: false },
-      { texto: "Verificar integridade do backup e proteção antivírus/endpoint", categoria: "rede", feito: false },
-      { texto: "Aplicar atualizações críticas do Sistema Operacional e drivers", categoria: "sistema", feito: false },
-      { texto: "Remover arquivos temporários e validar programas na inicialização", categoria: "sistema", feito: false }
+    const tarefasPadrao = [
+      { id: 1, texto: "Limpeza interna de coolers e dissipadores", categoria: "Hardware", concluida: false },
+      { id: 2, texto: "Verificação de saúde do SSD/HD (S.M.A.R.T.)", categoria: "Hardware", concluida: false },
+      { id: 3, texto: "Teste de conectividade de rede, IP e DNS", categoria: "Rede & Segurança", concluida: false },
+      { id: 4, texto: "Verificação de status do Antivírus e Firewall", categoria: "Rede & Segurança", concluida: false },
+      { id: 5, texto: "Atualização do Sistema Operacional e drivers", categoria: "Sistema", concluida: false },
+      { id: 6, texto: "Limpeza de arquivos temporários e validação de backup", categoria: "Sistema", concluida: false }
     ];
-    let tarefas = JSON.parse(localStorage.getItem("checklist_ti_angel")) || itensPadrao;
-    let filtroAtual = "todos";
-    function obterBadge(cat) {
-      if (cat === "rede") return { classe: "badge-rede", nome: "Rede & Segurança" };
-      if (cat === "sistema") return { classe: "badge-sistema", nome: "Sistema" };
-      return { classe: "badge-hardware", nome: "Hardware" };
-    }
+
+    let tarefas = JSON.parse(localStorage.getItem('checklist_ti_v2')) || [...tarefasPadrao];
+    let filtroAtual = 'Todos';
+
+    const listaEl = document.getElementById('lista-tarefas');
+    const inputNovaTarefa = document.getElementById('nova-tarefa');
+    const selectCategoria = document.getElementById('categoria-tarefa');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    const inputEquipamento = document.getElementById('equipamento');
+    const inputTecnico = document.getElementById('tecnico');
+
+    // Carregar campos salvos
+    inputEquipamento.value = localStorage.getItem('ti_equipamento') || '';
+    inputTecnico.value = localStorage.getItem('ti_tecnico') || '';
+
+    inputEquipamento.addEventListener('input', () => localStorage.setItem('ti_equipamento', inputEquipamento.value));
+    inputTecnico.addEventListener('input', () => localStorage.setItem('ti_tecnico', inputTecnico.value));
+
     function salvarERenderizar() {
-      localStorage.setItem("checklist_ti_angel", JSON.stringify(tarefas));
-      const lista = document.getElementById("lista");
-      lista.innerHTML = "";
-      tarefas.forEach((item, i) => {
-        if (filtroAtual !== "todos" && item.categoria !== filtroAtual) return;
-        const b = obterBadge(item.categoria);
-        const li = document.createElement("li");
-        if (item.feito) li.classList.add("concluido");
-        const chk = item.feito ? "checked" : "";
-        li.innerHTML = '<div class="item-esquerda" onclick="alternarItem(' + i + ')"><input type="checkbox" ' + chk + ' style="pointer-events:none;width:18px;height:18px;"><div><div class="texto-item">' + item.texto + '</div><span class="badge ' + b.classe + '">' + b.nome + '</span></div></div><button type="button" class="btn-remover" onclick="removerItem(' + i + ')">✕</button>';
-        lista.appendChild(li);
-      });
-      const total = tarefas.length;
-      const ok = tarefas.filter(t => t.feito).length;
-      const pct = total === 0 ? 0 : Math.round((ok / total) * 100);
-      document.getElementById("contador").innerText = ok + "/" + total + " (" + pct + "%)";
-      document.getElementById("barra").style.width = pct + "%";
+      localStorage.setItem('checklist_ti_v2', JSON.stringify(tarefas));
+      renderizar();
     }
-    function filtrar(cat, btn) {
-      filtroAtual = cat;
-      document.querySelectorAll(".btn-filtro").forEach(b => b.classList.remove("ativo"));
-      btn.classList.add("ativo");
-      salvarERenderizar();
-    }
-    function adicionarItem() {
-      const input = document.getElementById("novoItem");
-      const texto = input.value.trim();
-      if (!texto) return;
-      tarefas.push({ texto: texto, categoria: document.getElementById("categoria").value, feito: false });
-      input.value = "";
-Use o código com cuidado.
-salvarERenderizar();
-}
-function alternarItem(i) { tarefas[i].feito = !tarefas[i].feito; salvarERenderizar(); }
-function removerItem(i) { tarefas.splice(i, 1); salvarERenderizar(); }
-function restaurarPadrao() { tarefas = JSON.parse(JSON.stringify(itensPadrao)); salvarERenderizar(); }
-function exportarPDF() {
-const agora = new Date();
-document.getElementById("dataRelatorio").innerText = "Relatório Técnico emitido em: " + agora.toLocaleDateString("pt-BR") + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-const tec = document.getElementById("tecnico").value.trim();
-document.getElementById("textoAssinatura").innerText = tec ? "Técnico Responsável: " + tec : "Analista / Técnico de TI Responsável";
-window.print();
-}
-document.getElementById("novoItem").addEventListener("keypress", function(e) { if (e.key === "Enter") adicionarItem(); });
-salvarERenderizar();
+
+    function atualizarProgresso() {
+      if (tarefas.length === 0) {
+        progressBar.style.width = '0%';
+        progressText.textContent = '0% concluído';
+        return;
+      }
+      const concluidas = tarefas.filter(t => t.concluida).length;
