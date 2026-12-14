@@ -7,7 +7,7 @@ const tarefasPadrao = [
   { id: 6, texto: "Limpeza de arquivos temporários e validação de backup", categoria: "Sistema", concluida: false }
 ];
 
-let tarefas = JSON.parse(localStorage.getItem('checklist_ti_v4')) || tarefasPadrao.map(t => ({ ...t }));
+let tarefas = JSON.parse(localStorage.getItem('checklist_ti_v5')) || tarefasPadrao.map(t => ({ ...t }));
 let filtroAtual = 'Todos';
 
 const listaEl = document.getElementById('lista-tarefas');
@@ -17,15 +17,26 @@ const progressBar = document.getElementById('progress-bar');
 const progressText = document.getElementById('progress-text');
 const inputEquipamento = document.getElementById('equipamento');
 const inputTecnico = document.getElementById('tecnico');
+const inputObservacoes = document.getElementById('observacoes');
+const dataRelatorioEl = document.getElementById('data-relatorio');
+
+function atualizarDataHora() {
+  const agora = new Date();
+  const dataFormatada = agora.toLocaleDateString('pt-BR');
+  const horaFormatada = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  dataRelatorioEl.textContent = `Data do Atendimento: ${dataFormatada} às ${horaFormatada}`;
+}
 
 inputEquipamento.value = localStorage.getItem('ti_equipamento') || '';
 inputTecnico.value = localStorage.getItem('ti_tecnico') || '';
+inputObservacoes.value = localStorage.getItem('ti_observacoes') || '';
 
 inputEquipamento.addEventListener('input', () => localStorage.setItem('ti_equipamento', inputEquipamento.value));
 inputTecnico.addEventListener('input', () => localStorage.setItem('ti_tecnico', inputTecnico.value));
+inputObservacoes.addEventListener('input', () => localStorage.setItem('ti_observacoes', inputObservacoes.value));
 
 function salvarERenderizar() {
-  localStorage.setItem('checklist_ti_v4', JSON.stringify(tarefas));
+  localStorage.setItem('checklist_ti_v5', JSON.stringify(tarefas));
   renderizar();
 }
 
@@ -38,7 +49,7 @@ function atualizarProgresso() {
   const concluidas = tarefas.filter(t => t.concluida).length;
   const porcentagem = Math.round((concluidas / tarefas.length) * 100);
   progressBar.style.width = porcentagem + '%';
-  progressText.textContent = porcentagem + '% concluído (' + concluidas + '/' + tarefas.length + ')';
+  progressText.textContent = `${porcentagem}% concluído (${concluidas}/${tarefas.length})`;
 }
 
 function renderizar() {
@@ -127,18 +138,23 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 });
 
 document.getElementById('btn-reset').addEventListener('click', () => {
-  if (confirm('Deseja restaurar a lista padrão e limpar os campos?')) {
+  if (confirm('Deseja restaurar a lista padrão e limpar todos os campos?')) {
     tarefas = tarefasPadrao.map(t => ({ ...t, concluida: false }));
     inputEquipamento.value = '';
     inputTecnico.value = '';
+    inputObservacoes.value = '';
     localStorage.removeItem('ti_equipamento');
     localStorage.removeItem('ti_tecnico');
+    localStorage.removeItem('ti_observacoes');
+    atualizarDataHora();
     salvarERenderizar();
   }
 });
 
 document.getElementById('btn-pdf').addEventListener('click', () => {
+  atualizarDataHora();
   window.print();
 });
 
+atualizarDataHora();
 renderizar();
