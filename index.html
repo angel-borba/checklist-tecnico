@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist Técnico | Angel Borba</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 600px;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 30px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      height: fit-content;
+      margin-top: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 24px;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .subtitulo {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .progresso-container {
+      background-color: #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border: 1px solid #334155;
+    }
+    .progresso-texto {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .barra-fundo {
+      width: 100%;
+      height: 10px;
+      background-color: #334155;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .barra-preenchida {
+      height: 100%;
+      width: 0%;
+      background-color: #22c55e;
+      transition: width 0.3s ease;
+    }
+    .form-grupo {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    input, select {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    input {
+      flex: 1;
+      min-width: 180px;
+    }
+    input:focus, select:focus {
+      border-color: #38bdf8;
+    }
+    button.btn-add {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button.btn-add:hover {
+      opacity: 0.9;
+    }
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    li {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      padding: 14px 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.2s;
+    }
+    li.concluido {
+      opacity: 0.6;
+      border-color: #22c55e;
+    }
+    li.concluido .texto-item {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .item-esquerda {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .badge-seguranca {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+    }
+    .badge-hardware {
+      background-color: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+    }
+    .btn-remover {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 8px;
+    }
+    .acoes-rodape {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #334155;
+      font-size: 13px;
+    }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #94a3b8;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-reset:hover {
+      color: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .voltar {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <header>
+      <h1>Checklist Técnico Operacional</h1>
+      <div class="subtitulo">Inspeção de Segurança do Trabalho & Manutenção de Hardware</div>
+    </header>
+
+    <div class="progresso-container">
+      <div class="progresso-texto">
+        <span>Progresso da Inspeção</span>
+        <span id="contador">0% concluído</span>
+      </div>
+      <div class="barra-fundo">
+        <div class="barra-preenchida" id="barra"></div>
+      </div>
+    </div>
+
+    <div class="form-grupo">
+      <input type="text" id="novoItem" placeholder="Adicionar item de verificação...">
+      <select id="categoria">
+        <option value="seguranca">Segurança</option>
+        <option value="hardware">Hardware</option>
+      </select>
+      <button class="btn-add" onclick="adicionarItem()">Adicionar</button>
+    </div>
+
+    <ul id="lista"></ul>
+
+    <div class="acoes-rodape">
+      <a href="https://github.io" class="voltar">← Voltar ao Portfólio</a>
+      <button class="btn-reset" onclick="restaurarPadrao()">Restaurar lista padrão</button>
+    </div>
+  </div>
+
+  <script>
+    const itensPadrao = [
+      { texto: "Verificar aterramento e integridade dos cabos de energia", categoria: "seguranca", feito: false },
+      { texto: "Conferir ergonomia da estação de trabalho (monitor e cadeira)", categoria: "seguranca", feito: false },
+      { texto: "Checar temperatura do processador e limpeza dos coolers", categoria: "hardware", feito: false },
+      { texto: "Testar integridade da memória RAM e armazenamento SSD", categoria: "hardware", feito: false },
+      { texto: "Validar backup e atualizações críticas do sistema operacional", categoria: "hardware", feito: false }
+    ];
+
+    let tarefas = JSON.parse(localStorage.getItem("checklist_angel")) || itensPadrao;
+
+    function salvarERenderizar() {
+      localStorage.setItem("checklist_angel", JSON.stringify(tarefas));
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+
+      tarefas.forEach((item, index) => {
+        const li = document.createElement("li");
+        if (item.feito) li.classList.add("concluido");
+
+        const classeBadge = item.categoria === "seguranca" ? "badge-seguranca" : "badge-hardware";
+        const nomeBadge = item.categoria === "seguranca" ? "Segurança" : "Hardware";
+
+        li.innerHTML = `
+          <div class="item-esquerda" onclick="alternarItem(${index})">
+            <input type="checkbox" ${item.feito ? "checked" : ""} style="pointer-events: none; width: 18px; height: 18px;">
+            <div>
+              <div class="texto-item">${item.texto}</div>
+              <span class="badge ${classeBadge}">${nomeBadge}</span>
+            </div>
+          </div>
+          <button class="btn-remover" onclick="removerItem(${index})" title="Remover">✕</button>
+        `;
+        lista.appendChild(li);
+      });
+
+      atualizarProgresso();
+    }
+
+    function adicionarItem() {
+      const input = document.getElementById("novoItem");
+      const categoria = document.getElementById("categoria").value;
+      const texto = input.value.trim();
+
+      if (texto === "") return;
+
+      tarefas.push({ texto, categoria, feito: false });
+      input.value = "";
+      salvarERenderizar();
+    }
+
+    function alternarItem(index) {
+      tarefas[index].feito = !tarefas[index].feito;
+      salvarERenderizar();
+    }
+
+    function removerItem(index) {
+      tarefas.splice(index, 1);
+      salvarERenderizar();
+    }
+
+    function atualizarProgresso() {
+      const total = tarefas.length;
+      const concluidos = tarefas.filter(t => t.feito).length;
+      const porcentagem = total === 0 ? 0 : Math.round((concluidos / total) * 100);
+
+      document.getElementById("contador").innerText = `${concluidos}/${total} (${porcentagem}%)`;
+      document.getElementById("barra").style.width = `${porcentagem}%`;
+    }
+
+    function restaurarPadrao() {
+      tarefas = JSON.parse(JSON.stringify(itensPadrao));
+      salvarERenderizar();
+    }
+
+    document.getElementById("novoItem").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") adicionarItem();
+    });
+
+    salvarERenderizar();
+  </script>
+
+</body>
+</html>
