@@ -253,7 +253,6 @@
       }
     }
 
-    /* Estilos exclusivos para exportação em PDF / Impressão */
     @media print {
       body {
         background: #fff !important;
@@ -343,7 +342,7 @@
       { id: 6, texto: "Limpeza de arquivos temporários e validação de backup", categoria: "Sistema", concluida: false }
     ];
 
-    let tarefas = JSON.parse(localStorage.getItem('checklist_ti_v2')) || [...tarefasPadrao];
+    let tarefas = JSON.parse(localStorage.getItem('checklist_ti_v3')) || [...tarefasPadrao];
     let filtroAtual = 'Todos';
 
     const listaEl = document.getElementById('lista-tarefas');
@@ -354,7 +353,6 @@
     const inputEquipamento = document.getElementById('equipamento');
     const inputTecnico = document.getElementById('tecnico');
 
-    // Carregar campos salvos
     inputEquipamento.value = localStorage.getItem('ti_equipamento') || '';
     inputTecnico.value = localStorage.getItem('ti_tecnico') || '';
 
@@ -362,7 +360,7 @@
     inputTecnico.addEventListener('input', () => localStorage.setItem('ti_tecnico', inputTecnico.value));
 
     function salvarERenderizar() {
-      localStorage.setItem('checklist_ti_v2', JSON.stringify(tarefas));
+      localStorage.setItem('checklist_ti_v3', JSON.stringify(tarefas));
       renderizar();
     }
 
@@ -373,3 +371,5 @@
         return;
       }
       const concluidas = tarefas.filter(t => t.concluida).length;
+      const porcentagem = Math.round((concluidas / tarefas.length) * 100);
+      progressBar.style.width = porcentagem + '%';
