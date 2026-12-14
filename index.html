@@ -126,14 +126,15 @@
         const b = obterBadge(item.categoria);
         const li = document.createElement("li");
         if (item.feito) li.classList.add("concluido");
-        li.innerHTML = `<div class="item-esquerda" onclick="alternarItem(${i})"><input type="checkbox" ${item.feito ? "checked" : ""} style="pointer-events:none;width:18px;height:18px;"><div><div class="texto-item">${item.texto}</div><span class="badge ${b.classe}">${b.nome}</span></div></div><button type="button" class="btn-remover" onclick="removerItem(${i})">✕</button>`;
+        const chk = item.feito ? "checked" : "";
+        li.innerHTML = '<div class="item-esquerda" onclick="alternarItem(' + i + ')"><input type="checkbox" ' + chk + ' style="pointer-events:none;width:18px;height:18px;"><div><div class="texto-item">' + item.texto + '</div><span class="badge ' + b.classe + '">' + b.nome + '</span></div></div><button type="button" class="btn-remover" onclick="removerItem(' + i + ')">✕</button>';
         lista.appendChild(li);
       });
       const total = tarefas.length;
       const ok = tarefas.filter(t => t.feito).length;
       const pct = total === 0 ? 0 : Math.round((ok / total) * 100);
-      document.getElementById("contador").innerText = `${ok}/${total} (${pct}%)`;
-      document.getElementById("barra").style.width = `${pct}%`;
+      document.getElementById("contador").innerText = ok + "/" + total + " (" + pct + "%)";
+      document.getElementById("barra").style.width = pct + "%";
     }
     function filtrar(cat, btn) {
       filtroAtual = cat;
@@ -147,5 +148,18 @@
       if (!texto) return;
       tarefas.push({ texto: texto, categoria: document.getElementById("categoria").value, feito: false });
       input.value = "";
-      salvarERenderizar();
-    }
+Use o código com cuidado.
+salvarERenderizar();
+}
+function alternarItem(i) { tarefas[i].feito = !tarefas[i].feito; salvarERenderizar(); }
+function removerItem(i) { tarefas.splice(i, 1); salvarERenderizar(); }
+function restaurarPadrao() { tarefas = JSON.parse(JSON.stringify(itensPadrao)); salvarERenderizar(); }
+function exportarPDF() {
+const agora = new Date();
+document.getElementById("dataRelatorio").innerText = "Relatório Técnico emitido em: " + agora.toLocaleDateString("pt-BR") + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const tec = document.getElementById("tecnico").value.trim();
+document.getElementById("textoAssinatura").innerText = tec ? "Técnico Responsável: " + tec : "Analista / Técnico de TI Responsável";
+window.print();
+}
+document.getElementById("novoItem").addEventListener("keypress", function(e) { if (e.key === "Enter") adicionarItem(); });
+salvarERenderizar();
