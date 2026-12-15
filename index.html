@@ -421,3 +421,204 @@
     </div>
 
     <form class="add-task-form" id="add-form">
+      <input type="text" id="new-task-input" placeholder="Nova verificação técnica..." required>
+      <select id="new-task-category">
+        <option value="Hardware">Hardware</option>
+        <option value="Rede & Segurança">Rede & Segurança</option>
+        <option value="Sistema">Sistema</option>
+      </select>
+      <button type="submit" class="btn-add">+ Adicionar</button>
+    </form>
+
+    <ul class="task-list" id="task-list"></ul>
+
+    <div class="notes-section">
+      <label for="observacoes">Observações Técnicas / Diagnóstico:</label>
+      <textarea id="observacoes" placeholder="Descreva peças substituídas, anomalias encontradas ou recomendações..."></textarea>
+    </div>
+
+    <div class="footer">
+      <button type="button" class="btn-reset" id="btn-reset">Restaurar padrão</button>
+      <button type="button" class="btn-pdf" id="btn-pdf">📄 Exportar PDF</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultTasks = [
+      { id: 1, text: 'Limpeza interna de coolers e dissipadores', category: 'Hardware', done: false },
+      { id: 2, text: 'Verificação de saúde do SSD/HD (S.M.A.R.T.)', category: 'Hardware', done: false },
+      { id: 3, text: 'Teste de conectividade de rede, IP e DNS', category: 'Rede & Segurança', done: false },
+      { id: 4, text: 'Verificação de status do Antivírus e Firewall', category: 'Rede & Segurança', done: false },
+      { id: 5, text: 'Atualização do Sistema Operacional e drivers', category: 'Sistema', done: false },
+      { id: 6, text: 'Limpeza de arquivos temporários e validação de backup', category: 'Sistema', done: false }
+    ];
+
+    let tasks = JSON.parse(localStorage.getItem('ti_checklist_tasks')) || defaultTasks.map(t => ({ ...t }));
+    let currentFilter = 'Todos';
+
+    const taskListEl = document.getElementById('task-list');
+    const progressTextEl = document.getElementById('progress-text');
+    const progressFillEl = document.getElementById('progress-fill');
+    const equipInput = document.getElementById('equipamento');
+    const techInput = document.getElementById('tecnico');
+    const notesInput = document.getElementById('observacoes');
+
+    equipInput.value = localStorage.getItem('ti_checklist_equip') || '';
+    techInput.value = localStorage.getItem('ti_checklist_tech') || '';
+    notesInput.value = localStorage.getItem('ti_checklist_notes') || '';
+
+    [equipInput, techInput, notesInput].forEach(el => {
+      el.addEventListener('input', () => {
+        localStorage.setItem('ti_checklist_equip', equipInput.value);
+        localStorage.setItem('ti_checklist_tech', techInput.value);
+        localStorage.setItem('ti_checklist_notes', notesInput.value);
+      });
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR');
+      const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('current-time').textContent = 'Data do Atendimento: ' + dateStr + ' às ' + timeStr;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    function saveTasks() {
+      localStorage.setItem('ti_checklist_tasks', JSON.stringify(tasks));
+    }
+
+    function updateProgress() {
+      const total = tasks.length;
+      const completed = tasks.filter(t => t.done).length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      progressTextEl.textContent = percent + '% concluído (' + completed + '/' + total + ')';
+      progressFillEl.style.width = percent + '%';
+
+      if (percent === 100 && total > 0) {
+        progressFillEl.classList.add('complete');
+      } else {
+        progressFillEl.classList.remove('complete');
+      }
+    }
+
+    function renderTasks() {
+      taskListEl.innerHTML = '';
+      const filtered = currentFilter === 'Todos'
+        ? tasks
+        : tasks.filter(t => t.category === currentFilter);
+
+      if (filtered.length === 0) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.className = 'empty-state';
+        emptyDiv.textContent = 'Nenhuma verificação cadastrada na categoria ' + currentFilter + '.';
+        taskListEl.appendChild(emptyDiv);
+      } else {
+        filtered.forEach(task => {
+          const li = document.createElement('li');
+          li.className = 'task-item' + (task.done ? ' completed' : '');
+
+          const label = document.createElement('label');
+          label.className = 'task-left';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = task.done;
+          checkbox.addEventListener('change', () => toggleTask(task.id));
+
+          const spanText = document.createElement('span');
+          spanText.className = 'task-text';
+          spanText.textContent = task.text;
+
+          label.appendChild(checkbox);
+          label.appendChild(spanText);
+
+          const rightDiv = document.createElement('div');
+          rightDiv.className = 'task-right';
+
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = task.category;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-delete';
+          delBtn.title = 'Excluir item';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', () => deleteTask(task.id));
+
+          rightDiv.appendChild(badge);
+          rightDiv.appendChild(delBtn);
+
+          li.appendChild(label);
+          li.appendChild(rightDiv);
+          taskListEl.appendChild(li);
+        });
+      }
+      updateProgress();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveTasks();
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+      renderTasks();
+    }
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('new-task-input');
+      const category = document.getElementById('new-task-category').value;
+      const text = input.value.trim();
+
+      if (text) {
+        tasks.push({
+          id: Date.now(),
+          text: text,
+          category: category,
+          done: false
+        });
+        input.value = '';
+        saveTasks();
+        renderTasks();
+      }
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTasks();
+      });
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm('Deseja restaurar o checklist padrão e limpar os campos preenchidos?')) {
+        tasks = defaultTasks.map(t => ({ ...t, done: false }));
+        equipInput.value = '';
+        techInput.value = '';
+        notesInput.value = '';
+        localStorage.removeItem('ti_checklist_tasks');
+        localStorage.removeItem('ti_checklist_equip');
+        localStorage.removeItem('ti_checklist_tech');
+        localStorage.removeItem('ti_checklist_notes');
+        saveTasks();
+        renderTasks();
+      }
+    });
+
+    document.getElementById('btn-pdf').addEventListener('click', () => {
+      window.print();
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
