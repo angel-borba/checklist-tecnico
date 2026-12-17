@@ -17,6 +17,8 @@ Aplicação web desenvolvida para padronizar e agilizar rotinas de **manutençã
 - **Exportação para PDF:** Layout de impressão otimizado (fundo claro e limpo) para gerar comprovantes de atendimento.
 
 ---
+## 📸 Demonstração
+<img width="886" height="884" alt="image" src="https://github.com/user-attachments/assets/7cf47f74-3a1e-4873-ac07-108990b619e3" />
 
 ## 🛠️ Tecnologias Utilizadas
 
